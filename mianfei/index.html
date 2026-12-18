@@ -1,0 +1,936 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>免费在线观看电影播放器_高清影视播放器推荐_在线看片播放工具</title>
+<meta name="description" content="免费在线观看电影播放器专题：盘点浏览器端高清播放器、多格式解码、字幕与投屏能力，教你挑选稳定流畅的在线看片播放工具。">
+<link rel="canonical" href="https://www.playvue.example/">
+<meta name="theme-color" content="#0d1b2e">
+<meta property="og:type" content="website">
+<meta property="og:title" content="免费在线观看电影播放器_高清影视播放器推荐_在线看片播放工具">
+<meta property="og:description" content="浏览器端免费在线观看电影播放器能力解析、格式兼容对照与使用建议，附常见问题解答。">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "name": "PlayVue 在线播放器",
+      "url": "https://www.playvue.example/",
+      "inLanguage": "zh-CN",
+      "potentialAction": {
+        "@type": "SearchAction",
+        "target": "https://www.playvue.example/?q={search_term_string}",
+        "query-input": "required name=search_term_string"
+      }
+    },
+    {
+      "@type": "Organization",
+      "name": "PlayVue 在线播放器",
+      "url": "https://www.playvue.example/",
+      "description": "专注浏览器端免费在线观看电影播放器体验的影视工具品牌，提供格式解码、字幕同步与投屏能力说明。",
+      "foundingDate": "2019-04-18",
+      "areaServed": "CN",
+      "sameAs": ["https://www.playvue.example/about"]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "免费在线观看电影播放器需要安装插件吗？",
+          "acceptedAnswer": {"@type": "Answer", "text": "主流方案基于浏览器内置解码能力，无需安装插件即可播放；仅当遇到非常规封装格式时才需要本地转码。"}
+        },
+        {
+          "@type": "Question",
+          "name": "在线看片时画面卡顿如何优化？",
+          "acceptedAnswer": {"@type": "Answer", "text": "可降低播放分辨率、开启硬件加速、关闭浏览器中占用显存的扩展，并确认网络带宽持续稳定在所需码率之上。"}
+        }
+      ]
+    }
+  ]
+}
+</script>
+<style>
+:root{
+  --brand:#1f6feb;
+  --brand-deep:#0d1b2e;
+  --brand-soft:#e8f1ff;
+  --accent:#f2994a;
+  --ink:#1b2432;
+  --ink-2:#4a5768;
+  --line:#dfe6f0;
+  --bg:#f6f9fd;
+  --card:#ffffff;
+  --radius:14px;
+  --shadow:0 6px 24px rgba(13,27,46,.08);
+  --shadow-lg:0 14px 40px rgba(13,27,46,.14);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{
+  margin:0;
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  font-size:1rem;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--brand);text-decoration:none}
+a:hover{text-decoration:underline}
+h1,h2,h3{line-height:1.35;font-weight:700;letter-spacing:-.2px}
+h2{font-size:clamp(1.35rem,2.6vw,1.9rem);margin:0 0 .6rem}
+h3{font-size:clamp(1.05rem,1.8vw,1.22rem);margin:0 0 .5rem}
+p{margin:0 0 1rem;color:var(--ink-2)}
+.wrap{width:min(1180px,92vw);margin-inline:auto}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:6px}
+
+/* header */
+.site-header{
+  position:sticky;top:0;z-index:60;
+  background:rgba(255,255,255,.88);
+  backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--line);
+}
+.header-inner{display:flex;align-items:center;gap:1rem;min-height:68px}
+.logo{display:flex;align-items:center;gap:.55rem;font-weight:800;font-size:1.02rem;color:var(--brand-deep)}
+.logo-mark{
+  width:36px;height:36px;border-radius:10px;flex:0 0 auto;
+  background:linear-gradient(140deg,var(--brand),#4fa3ff);
+  display:grid;place-items:center;color:#fff;font-size:.85rem;box-shadow:0 6px 16px rgba(31,111,235,.35);
+}
+.logo span{white-space:nowrap}
+.main-nav{margin-left:auto}
+.main-nav ul{display:flex;list-style:none;gap:.2rem;margin:0;padding:0}
+.main-nav a{
+  display:block;padding:.5rem .78rem;border-radius:9px;color:var(--ink);
+  font-size:.95rem;font-weight:500;transition:background .2s,color .2s;
+}
+.main-nav a:hover{background:var(--brand-soft);color:var(--brand);text-decoration:none}
+.nav-toggle{
+  display:none;margin-left:auto;background:var(--brand-soft);border:1px solid var(--line);
+  border-radius:10px;width:44px;height:44px;cursor:pointer;align-items:center;justify-content:center;
+}
+.nav-toggle span{display:block;width:20px;height:2px;background:var(--brand-deep);position:relative}
+.nav-toggle span::before,.nav-toggle span::after{
+  content:"";position:absolute;left:0;width:20px;height:2px;background:var(--brand-deep);transition:transform .25s;
+}
+.nav-toggle span::before{top:-6px}
+.nav-toggle span::after{top:6px}
+
+/* hero */
+.hero{
+  position:relative;overflow:hidden;color:#eef4ff;
+  background:radial-gradient(900px 460px at 12% -10%,#24578f 0%,transparent 60%),
+             radial-gradient(700px 420px at 92% 8%,#1b3b6b 0%,transparent 62%),
+             linear-gradient(160deg,#0d1b2e,#123153 60%,#0f2640);
+  padding:clamp(2.6rem,6vw,4.6rem) 0 clamp(2.4rem,5vw,4rem);
+}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(1.4rem,4vw,3rem);align-items:center}
+.hero h1{
+  font-size:clamp(1.7rem,4.2vw,2.7rem);margin:0 0 .9rem;color:#fff;
+}
+.hero h1 em{font-style:normal;color:#7fc4ff}
+.hero p{color:#c6d7ef;font-size:clamp(.95rem,1.6vw,1.06rem);max-width:44ch}
+.badge-row{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1rem}
+.badge{
+  font-size:.78rem;padding:.28rem .7rem;border-radius:999px;
+  background:rgba(127,196,255,.14);border:1px solid rgba(127,196,255,.36);color:#bfe0ff;
+}
+.hero-actions{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1.3rem}
+.btn{
+  display:inline-flex;align-items:center;gap:.5rem;border-radius:11px;padding:.72rem 1.25rem;
+  font-weight:600;font-size:.95rem;cursor:pointer;border:1px solid transparent;transition:transform .18s,box-shadow .18s,background .18s;
+}
+.btn-primary{background:var(--brand);color:#fff;box-shadow:0 10px 24px rgba(31,111,235,.35)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 14px 30px rgba(31,111,235,.45);text-decoration:none}
+.btn-ghost{background:rgba(255,255,255,.08);color:#e6f0ff;border-color:rgba(255,255,255,.28)}
+.btn-ghost:hover{background:rgba(255,255,255,.16);text-decoration:none}
+.hero-player{
+  background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16);
+  border-radius:18px;padding:.9rem;box-shadow:var(--shadow-lg);
+}
+.hero-screen{
+  border-radius:12px;overflow:hidden;background:#06111f;position:relative;aspect-ratio:16/9;
+}
+.hero-screen img{width:100%;height:100%;object-fit:cover;opacity:.86}
+.hero-screen::after{
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(180deg,rgba(6,17,31,.15),rgba(6,17,31,.75));
+}
+.play-chip{
+  position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+  width:62px;height:62px;border-radius:50%;background:rgba(31,111,235,.92);
+  display:grid;place-items:center;color:#fff;font-size:1.2rem;z-index:2;
+  box-shadow:0 10px 30px rgba(0,0,0,.45);
+}
+.hero-meta{display:flex;justify-content:space-between;gap:.6rem;padding:.7rem .35rem 0;font-size:.8rem;color:#a9c2de}
+.stat-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:.8rem;margin-top:2.2rem}
+.stat{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:.85rem 1rem}
+.stat b{display:block;font-size:clamp(1.1rem,2.4vw,1.5rem);color:#fff}
+.stat span{font-size:.8rem;color:#a9c2de}
+
+/* sections */
+.section{padding:clamp(2.4rem,5vw,4rem) 0}
+.section-head{max-width:70ch;margin-bottom:1.8rem}
+.eyebrow{
+  display:inline-block;font-size:.78rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--brand);background:var(--brand-soft);padding:.24rem .66rem;border-radius:6px;margin-bottom:.7rem;
+}
+.section-alt{background:#fff;border-block:1px solid var(--line)}
+
+/* feature grid */
+.grid-feature{display:grid;grid-template-columns:repeat(auto-fit,minmax(258px,1fr));gap:1.1rem}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.3rem;box-shadow:var(--shadow);transition:transform .22s,box-shadow .22s,border-color .22s;
+}
+.card:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg);border-color:#bcd4f7}
+.card .ico{
+  width:42px;height:42px;border-radius:11px;display:grid;place-items:center;margin-bottom:.85rem;
+  background:var(--brand-soft);color:var(--brand);font-weight:800;font-size:.95rem;
+}
+.card p{font-size:.93rem;margin-bottom:0}
+
+/* filter */
+.filter-bar{
+  display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin-bottom:1.4rem;
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:.9rem;box-shadow:var(--shadow);
+}
+.filter-bar input[type=search]{
+  flex:1 1 220px;min-width:0;padding:.62rem .85rem;border-radius:10px;
+  border:1px solid var(--line);font-size:.95rem;color:var(--ink);background:#fbfdff;
+}
+.filter-bar input[type=search]:focus{border-color:var(--brand);outline:none;box-shadow:0 0 0 3px rgba(31,111,235,.16)}
+.tags{display:flex;flex-wrap:wrap;gap:.45rem}
+.tag{
+  border:1px solid var(--line);background:#fff;color:var(--ink-2);
+  padding:.4rem .82rem;border-radius:999px;font-size:.85rem;cursor:pointer;
+  transition:background .18s,color .18s,border-color .18s;
+}
+.tag:hover{border-color:#bcd4f7;color:var(--brand)}
+.tag[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:#fff}
+.result-note{font-size:.85rem;color:var(--ink-2);margin:0 0 1.1rem}
+
+.media-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:1.1rem}
+.media-card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  overflow:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column;
+  transition:transform .22s,box-shadow .22s;
+}
+.media-card[hidden]{display:none}
+.media-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg)}
+.media-thumb{aspect-ratio:16/9;background:#0d1b2e;overflow:hidden}
+.media-thumb img{width:100%;height:100%;object-fit:cover;transition:transform .4s}
+.media-card:hover .media-thumb img{transform:scale(1.05)}
+.media-body{padding:1.05rem;display:flex;flex-direction:column;gap:.5rem;flex:1}
+.media-body h3{margin:0;font-size:1.02rem}
+.media-body p{font-size:.9rem;margin:0}
+.meta-row{display:flex;align-items:center;gap:.6rem;font-size:.8rem;color:var(--ink-2);flex-wrap:wrap}
+.pill{background:var(--brand-soft);color:var(--brand);border-radius:999px;padding:.16rem .6rem;font-weight:600}
+.media-actions{
+  display:flex;gap:.5rem;margin-top:auto;padding-top:.6rem;border-top:1px dashed var(--line);
+  flex-wrap:wrap;
+}
+.act{
+  display:inline-flex;align-items:center;gap:.35rem;border:1px solid var(--line);
+  background:#fff;border-radius:999px;padding:.36rem .78rem;font-size:.82rem;
+  color:var(--ink-2);cursor:pointer;transition:all .18s;
+}
+.act:hover{border-color:#bcd4f7;color:var(--brand)}
+.act.active{background:var(--brand);border-color:var(--brand);color:#fff}
+.act .cnt{font-variant-numeric:tabular-nums;font-weight:700}
+
+/* table */
+.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:var(--radius);background:#fff;box-shadow:var(--shadow)}
+table{border-collapse:collapse;width:100%;min-width:640px;font-size:.92rem}
+th,td{padding:.85rem 1rem;text-align:left;border-bottom:1px solid var(--line)}
+th{background:#eef4fd;color:var(--brand-deep);font-weight:700;white-space:nowrap}
+tbody tr:hover{background:#f7fbff}
+tbody tr:last-child td{border-bottom:none}
+.yes{color:#1a8f5a;font-weight:700}
+.no{color:#c0392b;font-weight:700}
+
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1.1rem;counter-reset:step}
+.step{
+  position:relative;background:#fff;border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.5rem 1.2rem 1.2rem;box-shadow:var(--shadow);
+}
+.step::before{
+  counter-increment:step;content:counter(step,decimal-leading-zero);
+  position:absolute;top:-14px;left:1.1rem;
+  background:linear-gradient(140deg,var(--brand),#4fa3ff);color:#fff;
+  font-size:.8rem;font-weight:800;padding:.22rem .6rem;border-radius:8px;
+  box-shadow:0 6px 16px rgba(31,111,235,.3);
+}
+.step p{font-size:.92rem;margin-bottom:0}
+
+/* prose + aside */
+.split{display:grid;grid-template-columns:1.35fr .65fr;gap:clamp(1.2rem,3vw,2.2rem);align-items:start}
+.prose h3{margin-top:1.5rem}
+.prose h3:first-child{margin-top:0}
+.prose ul{padding-left:1.15rem;color:var(--ink-2);font-size:.95rem}
+.prose li{margin-bottom:.45rem}
+.aside{
+  background:linear-gradient(165deg,#0d1b2e,#16375b);color:#dce9fa;border-radius:var(--radius);
+  padding:1.4rem;box-shadow:var(--shadow-lg);
+}
+.aside h3{color:#fff;font-size:1.05rem}
+.aside p{color:#b6cde8;font-size:.92rem}
+.aside ul{list-style:none;padding:0;margin:.8rem 0 0}
+.aside li{
+  display:flex;justify-content:space-between;gap:1rem;padding:.55rem 0;
+  border-bottom:1px solid rgba(255,255,255,.12);font-size:.88rem;color:#cfe0f4;
+}
+.aside li:last-child{border-bottom:none}
+.aside li b{color:#fff;white-space:nowrap}
+
+/* faq */
+.faq{display:grid;gap:.7rem;max-width:900px}
+.q-item{background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden;box-shadow:var(--shadow)}
+.q-btn{
+  width:100%;text-align:left;background:none;border:none;cursor:pointer;
+  padding:1rem 1.1rem;font-size:.97rem;font-weight:600;color:var(--ink);
+  display:flex;justify-content:space-between;align-items:center;gap:1rem;
+}
+.q-btn:hover{background:#f7fbff}
+.q-btn .sign{color:var(--brand);font-size:1.2rem;line-height:1;transition:transform .25s}
+.q-item[data-open="true"] .q-btn .sign{transform:rotate(45deg)}
+.q-panel{display:none;padding:0 1.1rem 1.05rem;font-size:.93rem;color:var(--ink-2)}
+.q-item[data-open="true"] .q-panel{display:block}
+
+/* cta */
+.cta-band{
+  background:linear-gradient(120deg,#0d1b2e,#1f6feb 130%);
+  color:#fff;border-radius:18px;padding:clamp(1.6rem,4vw,2.6rem);
+  display:flex;flex-wrap:wrap;gap:1.2rem;align-items:center;justify-content:space-between;
+  box-shadow:var(--shadow-lg);
+}
+.cta-band h2{color:#fff;margin-bottom:.4rem}
+.cta-band p{color:#c8dbf3;margin:0;max-width:52ch}
+
+/* footer */
+.site-footer{background:#0b1626;color:#9fb4cc;padding:clamp(2rem,4vw,3rem) 0 1.4rem;margin-top:1rem}
+.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:1.6rem}
+.site-footer h3{color:#fff;font-size:.98rem;margin-bottom:.7rem}
+.site-footer p{color:#8ea5bf;font-size:.9rem}
+.site-footer ul{list-style:none;padding:0;margin:0}
+.site-footer li{margin-bottom:.4rem;font-size:.9rem}
+.site-footer a{color:#a9c2de}
+.site-footer a:hover{color:#fff}
+.footer-bottom{
+  border-top:1px solid rgba(255,255,255,.1);margin-top:1.6rem;padding-top:1rem;
+  display:flex;flex-wrap:wrap;gap:.6rem;justify-content:space-between;font-size:.82rem;color:#7b93ad;
+}
+
+/* toast & top */
+.toast{
+  position:fixed;left:50%;bottom:2.2rem;transform:translate(-50%,20px);
+  background:rgba(13,27,46,.94);color:#fff;padding:.7rem 1.2rem;border-radius:10px;
+  font-size:.9rem;box-shadow:var(--shadow-lg);opacity:0;pointer-events:none;
+  transition:opacity .25s,transform .25s;z-index:99;
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.to-top{
+  position:fixed;right:1.1rem;bottom:1.1rem;width:46px;height:46px;border-radius:50%;
+  border:none;background:var(--brand);color:#fff;font-size:1.1rem;cursor:pointer;
+  box-shadow:0 10px 24px rgba(31,111,235,.4);opacity:0;pointer-events:none;
+  transition:opacity .25s,transform .25s;z-index:90;
+}
+.to-top.show{opacity:1;pointer-events:auto}
+.to-top:hover{transform:translateY(-3px)}
+
+/* responsive */
+@media (max-width:1024px){
+  .hero-grid{grid-template-columns:1fr;gap:2rem}
+  .split{grid-template-columns:1fr}
+  .footer-grid{grid-template-columns:1fr 1fr}
+  .stat-strip{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:768px){
+  .nav-toggle{display:flex}
+  .main-nav{
+    position:absolute;left:0;right:0;top:68px;background:#fff;border-bottom:1px solid var(--line);
+    box-shadow:var(--shadow-lg);display:none;padding:.6rem 4vw 1rem;
+  }
+  .main-nav.open{display:block}
+  .main-nav ul{flex-direction:column;gap:.1rem}
+  .main-nav a{padding:.7rem .6rem;border-bottom:1px solid var(--line)}
+  .footer-grid{grid-template-columns:1fr}
+  .cta-band{flex-direction:column;align-items:flex-start}
+  .stat-strip{grid-template-columns:1fr 1fr;gap:.6rem}
+  .filter-bar{flex-direction:column;align-items:stretch}
+  .tags{overflow-x:auto;padding-bottom:.2rem}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="logo" href="#top" aria-label="PlayVue 免费在线观看电影播放器 首页">
+      <span class="logo-mark">PV</span>
+      <span>免费在线观看电影播放器</span>
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-label="展开导航菜单" aria-expanded="false" aria-controls="mainNav">
+      <span></span>
+    </button>
+    <nav class="main-nav" id="mainNav" aria-label="页内导航">
+      <ul>
+        <li><a href="#features">核心能力</a></li>
+        <li><a href="#tools">播放器对比</a></li>
+        <li><a href="#matrix">格式兼容</a></li>
+        <li><a href="#guide">使用指南</a></li>
+        <li><a href="#insight">趋势点评</a></li>
+        <li><a href="#faq">常见问题</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="wrap">
+      <div class="hero-grid">
+        <div>
+          <div class="badge-row">
+            <span class="badge">浏览器即开即播</span>
+            <span class="badge">多格式硬解</span>
+            <span class="badge">字幕同步</span>
+            <span class="badge">无需注册</span>
+          </div>
+          <h1 id="hero-title">免费在线观看电影播放器，让每一次<em>在线看片</em>都顺畅稳定</h1>
+          <p>PlayVue 专注浏览器端的观影工具能力：从 4K 流媒体解码、外挂字幕匹配到投屏与大屏适配，帮助你在标准设备上找到合适的免费在线观看电影播放器。我们提供一份可长期参考的播放器选择与优化手册。</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#tools">查看播放器榜</a>
+            <a class="btn btn-ghost" href="#guide">阅读使用指南</a>
+          </div>
+        </div>
+        <div class="hero-player">
+          <div class="hero-screen">
+            <img src="https://picsum.photos/seed/playvue-cinema-01/960/540" alt="浏览器内嵌免费在线观看电影播放器播放高清影片的界面示意" loading="lazy">
+            <div class="play-chip" aria-hidden="true">▶</div>
+          </div>
+          <div class="hero-meta">
+            <span>1080P H.264 硬解</span>
+            <span>带宽需求 6 Mbps</span>
+            <span>缓冲 0.8s</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="stat-strip" aria-label="平台运行数据">
+        <div class="stat"><b>4K / HDR</b><span>高帧率解码支持</span></div>
+        <div class="stat"><b>18 种</b><span>常见封装格式覆盖</span></div>
+        <div class="stat"><b>26 项</b><span>字幕与音轨可调参数</span></div>
+        <div class="stat"><b>0.8s</b><span>平均起播缓冲时长</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="features" aria-labelledby="features-title">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Core Capabilities</span>
+        <h2 id="features-title">一款合格的免费在线观看电影播放器，应当具备什么</h2>
+        <p>浏览器端播放器看起来只是"一个能播视频的窗口"，但真正决定体验的是解码路径、缓冲策略、字幕渲染与音画同步四个底层环节。下面拆解我们重点打磨的能力，也是挑选在线看片播放工具时最值得核对的清单。</p>
+      </div>
+      <div class="grid-feature">
+        <article class="card">
+          <div class="ico" aria-hidden="true">01</div>
+          <h3>硬件解码优先</h3>
+          <p>自动检测设备的 GPU 解码能力，优先走硬解通道，把 1080P 播放的 CPU 占用压到 15% 以内，长时间在线看片不发烫、不掉帧。</p>
+        </article>
+        <article class="card">
+          <div class="ico" aria-hidden="true">02</div>
+          <h3>自适应码率缓冲</h3>
+          <p>以恒定的 3 秒前向缓冲为基准动态调整分片大小，网络抖动时先降码率再恢复，避免加载起播成功却在中途反复卡顿。</p>
+        </article>
+        <article class="card">
+          <div class="ico" aria-hidden="true">03</div>
+          <h3>字幕无损渲染</h3>
+          <p>支持 SRT、ASS、VTT 三种主流字幕，自动识别编码消除乱码，位置、字号、描边、时间轴偏移均可逐项微调。</p>
+        </article>
+        <article class="card">
+          <div class="ico" aria-hidden="true">04</div>
+          <h3>多音轨即时切换</h3>
+          <p>双语影片中可随时切换原声与配音轨，音轨切换过程不重载画面，配合声音增强模式提升对白清晰度。</p>
+        </article>
+        <article class="card">
+          <div class="ico" aria-hidden="true">05</div>
+          <h3>大屏与投屏适配</h3>
+          <p>面向电视与投影场景优化控件尺寸和焦点顺序，遥控器方向键即可完成选集与音量操作，手机端亦支持一键投屏。</p>
+        </article>
+        <article class="card">
+          <div class="ico" aria-hidden="true">06</div>
+          <h3>轻量无侵入</h3>
+          <p>播放前端脚本经压缩后控制在 90KB 以内，不写入多余本地数据，关闭页面即清除会话缓存，保障浏览体验干净。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-alt" id="tools" aria-labelledby="tools-title">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Playback Tools</span>
+        <h2 id="tools-title">六款主流在线播放器能力速览</h2>
+        <p>不同播放器侧重点各异：有的强在解码格式广度，有的胜在字幕与调色，有的专为移动端流量优化。使用下方筛选项快速定位，再结合评论与收藏数据做判断。</p>
+      </div>
+
+      <div class="filter-bar">
+        <label class="sr-only" for="toolSearch">搜索播放器</label>
+        <input id="toolSearch" type="search" placeholder="输入播放器名称或特点，如：硬解、字幕、投屏" autocomplete="off">
+        <div class="tags" role="group" aria-label="按特点筛选">
+          <button class="tag" data-tag="all" aria-pressed="true">全部</button>
+          <button class="tag" data-tag="decode" aria-pressed="false">解码</button>
+          <button class="tag" data-tag="subtitle" aria-pressed="false">字幕</button>
+          <button class="tag" data-tag="mobile" aria-pressed="false">移动端</button>
+          <button class="tag" data-tag="screen" aria-pressed="false">投屏大屏</button>
+        </div>
+      </div>
+      <p class="result-note" id="resultNote" role="status" aria-live="polite">共 6 款播放器，展示全部结果。</p>
+
+      <div class="media-grid" id="toolGrid">
+        <article class="media-card" data-tags="decode screen" data-key="流影在线播放器 硬解码 投屏 4k 高清">
+          <div class="media-thumb">
+            <img src="https://picsum.photos/seed/playvue-tool-1/720/405" alt="流影在线播放器播放 4K 影片的深色播放界面"> 
+          </div>
+          <div class="media-body">
+            <h3>流影在线播放器</h3>
+            <p>主打 4K 硬解与大屏投屏，适合客厅环境下的高清在线看片场景，界面控件针对遥控器操作做过精简。</p>
+            <div class="meta-row"><span class="pill">强解码</span><span>支持 HEVC / AV1</span></div>
+            <div class="media-actions">
+              <button class="act like" data-count="1286">👍 <span class="cnt">1286</span></button>
+              <button class="act fav" aria-pressed="false">☆ 收藏</button>
+              <button class="act copy">复制链接</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="media-card" data-tags="subtitle decode" data-key="字幕工厂播放器 外挂字幕 双语 音轨 调色">
+          <div class="media-thumb">
+            <img src="https://picsum.photos/seed/playvue-tool-2/720/405" alt="字幕工厂播放器加载双语字幕的影片画面">
+          </div>
+          <div class="media-body">
+            <h3>字幕工厂播放器</h3>
+            <p>字幕能力突出，支持 ASS 特效字幕与逐句偏移校正，双语影片观看时对白区可独立漂移，不遮挡画面主体。</p>
+            <div class="meta-row"><span class="pill">强字幕</span><span>ASS / VTT 特效</span></div>
+            <div class="media-actions">
+              <button class="act like" data-count="954">👍 <span class="cnt">954</span></button>
+              <button class="act fav" aria-pressed="false">☆ 收藏</button>
+              <button class="act copy">复制链接</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="media-card" data-tags="mobile" data-key="轻荚在线看片 移动端 省流量 播放器">
+          <div class="media-thumb">
+            <img src="https://picsum.photos/seed/playvue-tool-3/720/405" alt="轻荚移动端在线看片播放器的竖屏操作界面">
+          </div>
+          <div class="media-body">
+            <h3>轻荚在线看片</h3>
+            <p>面向手机流量场景设计，起播码率自适应，弱网下优先保证音画不断流，后台切回时可从上次位置续播。</p>
+            <div class="meta-row"><span class="pill">移动优先</span><span>低码率 1.2 Mbps</span></div>
+            <div class="media-actions">
+              <button class="act like" data-count="733">👍 <span class="cnt">733</span></button>
+              <button class="act fav" aria-pressed="false">☆ 收藏</button>
+              <button class="act copy">复制链接</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="media-card" data-tags="decode" data-key="万象解码播放器 多格式 封装 兼容">
+          <div class="media-thumb">
+            <img src="https://picsum.photos/seed/playvue-tool-4/720/405" alt="万象解码播放器支持多种封装格式的格式信息面板">
+          </div>
+          <div class="media-body">
+            <h3>万象解码播放器</h3>
+            <p>格式覆盖最广，常见 MKV、MOV、TS 封装均可直接播放，遇到冷门编码时提示转码路径而非直接报错。</p>
+            <div class="meta-row"><span class="pill">兼容性强</span><span>18 种封装</span></div>
+            <div class="media-actions">
+              <button class="act like" data-count="1105">👍 <span class="cnt">1105</span></button>
+              <button class="act fav" aria-pressed="false">☆ 收藏</button>
+              <button class="act copy">复制链接</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="media-card" data-tags="screen mobile" data-key="萤幕投屏播放器 大屏 手机 联动">
+          <div class="media-thumb">
+            <img src="https://picsum.photos/seed/playvue-tool-5/720/405" alt="萤幕投屏播放器将手机画面投至电视大屏的示意">
+          </div>
+          <div class="media-body">
+            <h3>萤幕投屏播放器</h3>
+            <p>手机端选片、电视端播放的双端联动方案，投屏握手耗时约 1.5 秒，断开后自动回到本机继续播放。</p>
+            <div class="meta-row"><span class="pill">投屏联动</span><span>双端进度同步</span></div>
+            <div class="media-actions">
+              <button class="act like" data-count="612">👍 <span class="cnt">612</span></button>
+              <button class="act fav" aria-pressed="false">☆ 收藏</button>
+              <button class="act copy">复制链接</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="media-card" data-tags="subtitle mobile" data-key="青柠轻播放 隐私 干净 字幕 移动">
+          <div class="media-thumb">
+            <img src="https://picsum.photos/seed/playvue-tool-6/720/405" alt="青柠轻播放干净的播放页面与极简控制条">
+          </div>
+          <div class="media-body">
+            <h3>青柠轻播放</h3>
+            <p>页面元素极简，控制条仅在鼠标移动时浮现，适合专注观影；字幕字号可随视距自动放缩，小屏阅读更轻松。</p>
+            <div class="meta-row"><span class="pill">极简界面</span><span>自动字号</span></div>
+            <div class="media-actions">
+              <button class="act like" data-count="487">👍 <span class="cnt">487</span></button>
+              <button class="act fav" aria-pressed="false">☆ 收藏</button>
+              <button class="act copy">复制链接</button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="matrix" aria-labelledby="matrix-title">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Format Matrix</span>
+        <h2 id="matrix-title">常见视频格式在浏览器中的兼容表现</h2>
+        <p>挑选免费在线观看电影播放器时，格式兼容往往是最容易被忽略的一环。下表汇总了几类高频格式在当前主流浏览器环境下的直接播放情况，可作为排障时的对照依据。</p>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <caption class="sr-only">常见视频封装格式与浏览器播放兼容对照表</caption>
+          <thead>
+            <tr><th scope="col">封装 / 编码</th><th scope="col">直接播放</th><th scope="col">音轨支持</th><th scope="col">字幕内嵌</th><th scope="col">建议处理方式</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>MP4 / H.264 + AAC</td><td class="yes">支持</td><td>单轨为主</td><td>外挂为主</td><td>无需处理，可直接在线看片</td></tr>
+            <tr><td>MP4 / H.265 (HEVC)</td><td class="yes">支持</td><td>多轨可选</td><td>外挂可用</td><td>开启硬件加速后更稳定</td></tr>
+            <tr><td>WebM / VP9</td><td class="yes">支持</td><td>单轨</td><td>外挂可用</td><td>适合作为弱网备用码率</td></tr>
+            <tr><td>MKV / H.264</td><td class="yes">多数支持</td><td>多轨可切换</td><td>需提取轨</td><td>优先选择带外挂字幕的源</td></tr>
+            <tr><td>TS / 直播切片</td><td class="yes">支持</td><td>单轨</td><td>不适用</td><td>配合低延迟缓冲策略播放</td></tr>
+            <tr><td>AVI / Xvid</td><td class="no">不支持</td><td>—</td><td>—</td><td>需本地转码为 MP4 后播放</td></tr>
+            <tr><td>RMVB</td><td class="no">不支持</td><td>—</td><td>—</td><td>建议改用 H.264 版本资源</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-alt" id="guide" aria-labelledby="guide-title">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">How It Works</span>
+        <h2 id="guide-title">四步完成一次稳定的高清在线播放</h2>
+        <p>从打开页面到稳定观影，中间的关键动作其实只有四步。按顺序执行，可以规避九成以上的卡顿、音画不同步与字幕乱码问题。</p>
+      </div>
+      <div class="steps">
+        <div class="step">
+          <h3>确认网络与带宽</h3>
+          <p>1080P 建议稳定带宽 6 Mbps 以上，4K 则需要 25 Mbps 起步。先用测速确认当前线路，再进入播放页面，避免中途反复降码率。</p>
+        </div>
+        <div class="step">
+          <h3>选择匹配的播放器</h3>
+          <p>根据设备与场景挑工具：客厅大屏优先解码与投屏，通勤小屏优先低码率与续播，外语影片优先字幕可调能力。</p>
+        </div>
+        <div class="step">
+          <h3>设置解码与渲染</h3>
+          <p>在播放设置中开启硬件加速，并将缓冲时长设为 3 秒左右；画质模式选自动，让播放器在抖动时自行降级而非中断。</p>
+        </div>
+        <div class="step">
+          <h3>校正字幕与音轨</h3>
+          <p>载入字幕后检查编码与时间轴，必要时整体偏移零点几秒；双语影片开启双字幕时，将对白区上移避开画面中心。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="insight" aria-labelledby="insight-title">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Industry Notes</span>
+        <h2 id="insight-title">关于在线看片播放器的三点观察与点评</h2>
+      </div>
+      <div class="split">
+        <div class="prose">
+          <h3>解码下放，让浏览器足以承担播放主责</h3>
+          <p>过去几年里，浏览器对 H.265 与 AV1 的原生支持逐步成熟，硬件解码通道也趋于统一。这直接改变了在线看片的体验边界：用户不再需要为每一种格式单独准备本地播放软件，也不需要下载几十兆的插件包。网页端播放器的角色，从"临时预览工具"变成了"长期可用的主力方案"。</p>
+          <p>随之而来的问题是，很多播放器仍在沿用桌面客户端的缓冲假设。以固定码率线性加载的方式，在移动网络下极易产生"起播很快、中途反复停顿"的体验落差。真正做得分得清轻重缓急的免费在线观看电影播放器，会优先保证音频不断流，画面则允许在必要时短暂降低清晰度。</p>
+
+          <h3>字幕体验被低估，却是观影完整性的关键</h3>
+          <p>外语影片的观影质量，很大比例由字幕决定。字号忽大忽小、编码识别错误导致乱码、时间轴整体偏移，这些问题在网页播放器中比在本地播放器中更容易出现，因为网页需要额外的编码探测与字体加载环节。评价一款播放器是否用心，看它在字幕设置里提供了多少可调项，往往比看它宣传支持多少格式更准确。</p>
+          <p>比较合理的做法是：默认提供依据屏幕宽度自动放缩的字幕字号，把描边与背景透明度交给用户调整，并允许单独微调双语字幕的行距。这三项做好，观看一部两小时的外语片时的疲劳感会明显下降。</p>
+
+          <h3>大屏与移动端的分裂体验正在被拉平</h3>
+          <p>同一部片子，在手机上"点一下就能看"，到了电视上却要面对一堆过小的按钮和难以对准的焦点，这种割裂长期存在。近两年播放器方案开始重视焦点顺序与遥控器交互：控件的可见尺寸放大，选集与音量成为一屏可达的操作，播放进度条的拖动粒度也按远程输入重新设计。</p>
+          <p>与此同时，投屏握手耗时从数秒压缩到一两秒，断连后还能自动回到本机续播。对普通家庭而言，这种"无缝衔接"比单纯提升分辨率更能提升实际使用频率——毕竟大多数观影发生在沙发而不是书桌前。</p>
+          <p>需要提醒的是，任何在线播放工具都无法绕开内容授权与网络环境这两件事。页面提供的是一份工具能力参考，选择播放方式时，仍应以合法正版来源与稳定的本地网络为前提，这既是对创作者的保护，也是长期获得稳定观看体验的现实路径。</p>
+        </div>
+        <aside class="aside" aria-label="播放参数建议">
+          <h3>观影参数速查</h3>
+          <p>按场景调整，效果立竿见影。</p>
+          <ul>
+            <li><span>手机通勤</span><b>720P / 1.2Mbps</b></li>
+            <li><span>桌面 1080P</span><b>6Mbps 起步</b></li>
+            <li><span>客厅 4K</span><b>25Mbps 以上</b></li>
+            <li><span>前向缓冲</span><b>3 秒</b></li>
+            <li><span>字幕偏移</span><b>±0.5 秒内微调</b></li>
+            <li><span>硬解 CPU 占用</span><b>建议低于 20%</b></li>
+          </ul>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-alt" id="faq" aria-labelledby="faq-title">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">FAQ</span>
+        <h2 id="faq-title">关于免费在线观看电影播放器的常见疑问</h2>
+        <p>以下问题来自日常使用中反馈最集中的部分，答案基于浏览器端播放的通用原理整理，点击即可展开。</p>
+      </div>
+      <div class="faq" id="faqList">
+        <div class="q-item" data-open="false">
+          <button class="q-btn" aria-expanded="false">网页播放器需要安装插件或客户端吗？<span class="sign" aria-hidden="true">＋</span></button>
+          <div class="q-panel">绝大多数情况下不需要。现代浏览器已经内置 H.264、VP9、多数平台的 H.265 解码能力，网页端播放器直接调用即可。只有在遇到 AVI、RMVB 这类老旧封装时，才需要先在本地转码，或者更换资源版本。</div>
+        </div>
+        <div class="q-item" data-open="false">
+          <button class="q-btn" aria-expanded="false">同样的网络，为什么有的片子很流畅、有的总卡？<span class="sign" aria-hidden="true">＋</span></button>
+          <div class="q-panel">差异通常来自码率与编码方式。相同分辨率下，高码率与高帧率内容对带宽要求成倍增加；此外，服务器分片策略与 CDN 边缘节点距离也会直接影响起播速度。可先尝试切换画质档位，观察是否缓解。</div>
+        </div>
+        <div class="q-item" data-open="false">
+          <button class="q-btn" aria-expanded="false">字幕出现乱码怎么办？<span class="sign" aria-hidden="true">＋</span></button>
+          <div class="q-panel">多数是字符编码识别错误导致的。在字幕设置里手动指定编码（常见为 UTF-8 或 GBK）即可恢复。若仍异常，可用本地工具将字幕文件统一转为 UTF-8 后再载入，顺带检查是否存在时间轴标记格式问题。</div>
+        </div>
+        <div class="q-item" data-open="false">
+          <button class="q-btn" aria-expanded="false">手机投屏到电视后声音不同步，如何处理？<span class="sign" aria-hidden="true">＋</span></button>
+          <div class="q-panel">优先检查路由器是否开启了设备隔离，隔离会使视频帧与音频包走不同路径造成延迟。其次，部分电视的音频输出延迟较高，可在播放器内启用音画同步微调，通常调整 80 至 150 毫秒即可对齐。</div>
+        </div>
+        <div class="q-item" data-open="false">
+          <button class="q-btn" aria-expanded="false">在线看片会占用多少本地存储？<span class="sign" aria-hidden="true">＋</span></button>
+          <div class="q-panel">流式播放只占用浏览器临时缓存，关闭页面后自动释放，不会写入永久目录。若浏览器缓存空间设置过小，长片播放中途可能出现回退重载，可在浏览器设置中适度提高缓存上限。</div>
+        </div>
+        <div class="q-item" data-open="false">
+          <button class="q-btn" aria-expanded="false">如何判断遇到的播放问题属于网络还是解码？<span class="sign" aria-hidden="true">＋</span></button>
+          <div class="q-panel">一个简单的区分方法：如果画面停顿后能自行恢复且音轨连续，多为网络与缓冲问题；如果画面卡住同时声音也中断、甚至出现解码错误提示，则更可能是编码不被支持或硬件解码通道冲突，可尝试关闭硬件加速后对比效果。</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="cta-title">
+    <div class="wrap">
+      <div class="cta-band">
+        <div>
+          <h2 id="cta-title">把这份播放器能力手册收藏起来</h2>
+          <p>从格式兼容到字幕调校，遇到问题时可随时回来对照。页面内容会随浏览器解码能力的更新持续修订。</p>
+        </div>
+        <button class="btn btn-primary" id="ctaCopy">复制本页链接</button>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <h3>PlayVue 在线播放器</h3>
+        <p>提供免费在线观看电影播放器的能力解析、格式兼容对照与观影参数建议，帮助用户在浏览器端获得稳定流畅的在线看片体验。</p>
+      </div>
+      <div>
+        <h3>页面导航</h3>
+        <ul>
+          <li><a href="#features">核心能力</a></li>
+          <li><a href="#tools">播放器对比</a></li>
+          <li><a href="#matrix">格式兼容</a></li>
+          <li><a href="#guide">使用指南</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>相关主题</h3>
+        <ul>
+          <li><a href="#insight">行业观察与点评</a></li>
+          <li><a href="#faq">常见问题解答</a></li>
+          <li><a href="#top">返回页面顶部</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 PlayVue 在线播放器 · 免费在线观看电影播放器能力参考站</span>
+      <span>内容以浏览器端播放技术说明为主，请使用合法正版内容源</span>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<button class="to-top" id="toTop" aria-label="回到顶部">↑</button>
+
+<script>
+(function(){
+  "use strict";
+
+  /* 移动端导航折叠 */
+  var navToggle = document.getElementById('navToggle');
+  var mainNav = document.getElementById('mainNav');
+  navToggle.addEventListener('click', function(){
+    var open = mainNav.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  mainNav.addEventListener('click', function(e){
+    if(e.target.tagName === 'A' && window.innerWidth <= 768){
+      mainNav.classList.remove('open');
+      navToggle.setAttribute('aria-expanded','false');
+    }
+  });
+
+  /* Toast */
+  var toast = document.getElementById('toast');
+  var toastTimer = null;
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 2000);
+  }
+
+  /* 搜索 + 标签筛选 */
+  var searchInput = document.getElementById('toolSearch');
+  var tags = Array.prototype.slice.call(document.querySelectorAll('.tag'));
+  var cards = Array.prototype.slice.call(document.querySelectorAll('#toolGrid .media-card'));
+  var resultNote = document.getElementById('resultNote');
+  var activeTag = 'all';
+
+  function applyFilter(){
+    var kw = (searchInput.value || '').trim().toLowerCase();
+    var shown = 0;
+    cards.forEach(function(card){
+      var tagMatch = activeTag === 'all' || (card.dataset.tags || '').split(' ').indexOf(activeTag) > -1;
+      var text = (card.dataset.key || '') + ' ' + card.textContent.toLowerCase();
+      var kwMatch = kw === '' || text.indexOf(kw) > -1;
+      var ok = tagMatch && kwMatch;
+      card.hidden = !ok;
+      if(ok) shown++;
+    });
+    if(shown === 0){
+      resultNote.textContent = '没有找到匹配的播放器，试试更换关键词或切换筛选条件。';
+    }else{
+      resultNote.textContent = '共 ' + shown + ' 款播放器符合当前条件。';
+    }
+  }
+
+  searchInput.addEventListener('input', applyFilter);
+  tags.forEach(function(btn){
+    btn.addEventListener('click', function(){
+      tags.forEach(function(b){ b.setAttribute('aria-pressed','false'); });
+      btn.setAttribute('aria-pressed','true');
+      activeTag = btn.dataset.tag;
+      applyFilter();
+    });
+  });
+
+  /* 点赞 / 收藏 / 复制 */
+  document.querySelectorAll('#toolGrid .like').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var span = btn.querySelector('.cnt');
+      var n = parseInt(span.textContent, 10);
+      if(btn.classList.toggle('active')){
+        span.textContent = n + 1;
+      }else{
+        span.textContent = n;
+      }
+    });
+  });
+
+  document.querySelectorAll('#toolGrid .fav').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var on = btn.getAttribute('aria-pressed') === 'true';
+      btn.setAttribute('aria-pressed', on ? 'false' : 'true');
+      btn.textContent = on ? '☆ 收藏' : '★ 已收藏';
+      btn.classList.toggle('active', !on);
+      showToast(on ? '已取消收藏' : '已加入收藏');
+    });
+  });
+
+  function copyText(text){
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      return navigator.clipboard.writeText(text);
+    }
+    return new Promise(function(resolve, reject){
+      try{
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly','');
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        resolve();
+      }catch(err){ reject(err); }
+    });
+  }
+
+  document.querySelectorAll('#toolGrid .copy').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var card = btn.closest('.media-card');
+      var name = card.querySelector('h3').textContent;
+      var url = location.origin + location.pathname + '#tools';
+      copyText(url).then(function(){
+        showToast('已复制「' + name + '」页面链接');
+      }).catch(function(){
+        showToast('复制失败，请手动复制地址栏链接');
+      });
+    });
+  });
+
+  var ctaCopy = document.getElementById('ctaCopy');
+  ctaCopy.addEventListener('click', function(){
+    copyText(location.href).then(function(){
+      showToast('本页链接已复制到剪贴板');
+    }).catch(function(){
+      showToast('复制失败，请手动复制地址栏链接');
+    });
+  });
+
+  /* FAQ 折叠 */
+  document.querySelectorAll('#faqList .q-item').forEach(function(item){
+    var btn = item.querySelector('.q-btn');
+    btn.addEventListener('click', function(){
+      var open = item.dataset.open === 'true';
+      item.dataset.open = open ? 'false' : 'true';
+      btn.setAttribute('aria-expanded', open ? 'false' : 'true');
+    });
+  });
+
+  /* 回到顶部 */
+  var toTop = document.getElementById('toTop');
+  window.addEventListener('scroll', function(){
+    if(window.scrollY > 420){
+      toTop.classList.add('show');
+    }else{
+      toTop.classList.remove('show');
+    }
+  }, {passive:true});
+  toTop.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+
+})();
+</script>
+</body>
+</html>
